@@ -1,0 +1,5 @@
+{
+  "name": "المرشد الرقمي",
+  "description": "A digital guide application for students of Halima Al Saadia School for Girls. Users can enter a civil ID to retrieve and display student data from a Google Sheet.",
+  "requestFramePermissions": []
+}
