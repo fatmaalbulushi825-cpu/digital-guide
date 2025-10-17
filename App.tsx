@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { Student } from './types';
+import SearchInput from './SearchInput';
 
 // Constants
 const GOOGLE_SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRqb38Oec1sDIMY1wXS4AhJNecIDzctRIuAia4oD4W1HBzKthlBwAxv6BoVHX4KGSbglCPVokOSa_IR/pub?output=csv';
@@ -87,12 +88,6 @@ const App: React.FC = () => {
     }, 300);
   };
 
-  const handleKeyPress = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Enter') {
-      handleFetchStudentData();
-    }
-  };
-
   return (
     <div className="bg-[#f0fafa] min-h-screen flex flex-col items-center text-[#333]">
       <header className="bg-[#40e0d0] text-white py-4 w-full shadow-lg text-center">
@@ -102,26 +97,13 @@ const App: React.FC = () => {
       <main className="container w-full max-w-3xl mx-auto my-5 p-5 bg-white rounded-xl shadow-2xl text-center">
         <h2 className="text-[#20b2aa] text-2xl md:text-3xl font-bold mb-6">المرشد الرقمي</h2>
         
-        <div className="flex flex-col items-center gap-4 mb-6">
-          <label htmlFor="civilId" className="text-lg font-bold">الرقم المدني:</label>
-          <input
-            type="text"
-            id="civilId"
-            value={civilId}
-            onChange={(e) => setCivilId(e.target.value)}
-            onKeyPress={handleKeyPress}
-            placeholder="أدخل الرقم المدني هنا"
-            className="w-4/5 max-w-xs p-3 border-2 border-[#a7e4de] rounded-lg text-center transition-all duration-300 focus:outline-none focus:border-[#20b2aa] focus:ring-2 focus:ring-[#20b2aa]/50"
-            disabled={isLoading}
-          />
-          <button
-            onClick={handleFetchStudentData}
-            className="bg-[#20b2aa] text-white py-3 px-8 rounded-lg text-lg font-bold cursor-pointer transition-all duration-300 hover:bg-[#1a9c94] hover:-translate-y-0.5 disabled:bg-gray-400 disabled:cursor-not-allowed disabled:transform-none"
-            disabled={isLoading || isSearching}
-          >
-            {isSearching ? 'جار البحث...' : 'عرض البيانات'}
-          </button>
-        </div>
+        <SearchInput
+          value={civilId}
+          onChange={(e) => setCivilId(e.target.value)}
+          onSearch={handleFetchStudentData}
+          isLoading={isLoading}
+          isSearching={isSearching}
+        />
         
         {isLoading && <p className="text-[#20b2aa] font-bold mt-4">جار تحميل البيانات...</p>}
         {error && <p className="text-red-600 mt-4 font-bold">{error}</p>}
